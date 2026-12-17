@@ -1,0 +1,2 @@
+# geostat.io
+Educational Website
