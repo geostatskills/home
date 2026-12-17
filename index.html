@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GeoStat Institute of Skills · ArcGIS and GIS training</title>
+<meta name="description" content="Live ArcGIS workshops and GIS and statistics courses by GeoStat Institute of Skills.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f8f7;--sf:#fff;--ink:#12303a;--mu:#4c6a72;--ln:#cfe0de;--dp:#0b3140;--dp2:#0f4254;--tl:#1f8a9c;--gd:#f2b705;--gi:#3a2c00}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1f27;--sf:#0f2c37;--ink:#e3f1f0;--mu:#9bbcc2;--ln:#1d4654}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,Arial,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.1rem,6vw,3.7rem)}h2{font-size:clamp(1.6rem,3.6vw,2.3rem)}h3{font-size:1.2rem;font-weight:500}
+p{margin:0 0 1em;max-width:64ch}a{color:inherit}
+:focus-visible{outline:3px solid var(--gd);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--dp);color:#e8f4f3;padding-top:env(safe-area-inset-top,0px)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:60px}
+.br{font:700 1.05rem Fraunces,Georgia,serif;text-decoration:none}
+nav a{margin-left:22px;text-decoration:none;font-size:.96rem;opacity:.8;padding:4px 0}
+nav a:hover,nav a.on{opacity:1;border-bottom:2px solid var(--gd)}
+#mb{display:none;background:none;border:1px solid #3f8da0;color:#fff;border-radius:8px;padding:6px 12px;font:600 .9rem Figtree,sans-serif}
+@media(max-width:820px){#mb{display:block}nav{display:none;position:absolute;top:calc(60px + env(safe-area-inset-top,0px));left:0;right:0;background:var(--dp);padding:8px 20px 16px}nav.open{display:block}nav a{display:block;margin:0;padding:10px 0}}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--gd);color:var(--gi);font:600 1rem Figtree,sans-serif;padding:13px 24px;border-radius:10px;text-decoration:none}
+.btn.o{background:none;border:1px solid var(--tl);color:var(--tl)}
+.pg{display:none;padding-bottom:20px}.pg.on{display:block}
+section{padding:60px 0}.alt{background:var(--sf)}
+.lead{color:var(--mu);font-size:1.08rem}
+.hero{background:var(--dp);color:#e8f4f3;padding:54px 0 60px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:.14;background:repeating-radial-gradient(ellipse at 78% 40%,transparent 0 22px,#7fd3de 22px 23px)}
+.hero .w{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr}}
+.hero p{color:#c3dde0;font-size:1.1rem}
+.tag{display:inline-block;border:1px solid #3f8da0;border-radius:99px;padding:3px 14px;font-size:.88rem;margin-bottom:16px;color:#bfe6ec}
+.cd{display:flex;gap:10px;margin:8px 0 22px}
+.cd div{background:var(--dp2);border:1px solid #2a6577;border-radius:10px;padding:9px 0;min-width:64px;text-align:center}
+.cd strong{display:block;font:700 1.6rem Fraunces,Georgia,serif;color:var(--gd)}.cd span{font-size:.76rem;color:#9cc7cf}
+.mapbox{background:#0a2733;border:1px solid #2a6577;border-radius:16px;padding:14px}
+.mapbox svg{width:100%;height:auto;display:block;border-radius:10px;background:#bfe0e6}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 2px 8px;font-size:.9rem;color:#cfe5e8}
+.ctl label{display:flex;align-items:center;gap:6px;cursor:pointer}.ctl input{accent-color:var(--gd)}
+.mb2{background:none;color:var(--gd);border:1px solid var(--gd);border-radius:8px;padding:6px 12px;font:600 .88rem Figtree,sans-serif;cursor:pointer}
+.mb2[aria-pressed=true]{background:var(--gd);color:var(--gi)}
+#info{min-height:3.2em;font-size:.92rem;color:#e8f4f3;margin:6px 2px 0}
+.vil,.lu{cursor:pointer}.vil{stroke:#fff;stroke-width:2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:22px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.alt .card{background:var(--bg)}
+.card p{color:var(--mu);font-size:.95rem;margin:0}.card .btn{margin-top:auto;align-self:flex-start;padding:9px 16px;font-size:.92rem}
+.meta{font-size:.85rem;color:var(--tl);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chips button{font:600 .92rem Figtree,sans-serif;padding:8px 16px;border-radius:99px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--dp);color:#fff;border-color:var(--dp)}
+.sr{width:100%;max-width:420px;padding:12px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:400 1rem Figtree,sans-serif}
+.steps{list-style:none;margin:24px 0 0;padding:0;border-left:2px solid var(--ln)}
+.steps li{position:relative;padding:0 0 22px 26px}
+.steps li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--tl)}
+.steps small{display:block;color:var(--mu)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr}}
+form{background:var(--dp2);color:#e8f4f3;border:1px solid #2a6577;border-radius:16px;padding:22px}
+form label{display:block;font-size:.9rem;margin:0 0 14px;color:#cfe5e8}
+form input,form select,form textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border-radius:8px;border:1px solid #3f8da0;background:#0a2733;color:#fff;font:400 1rem Figtree,sans-serif}
+form .btn{width:100%}.msg{margin-top:12px;font-size:.95rem;min-height:1.4em}.err{color:#ffb4a8}.ok{color:#9be3b8}
+.post{border-bottom:1px solid var(--ln);padding:22px 0}.post h3 a{text-decoration:none}
+.art p{max-width:62ch}.back{display:inline-block;margin-bottom:18px;color:var(--tl);font-weight:600;text-decoration:none}
+details{border-bottom:1px solid var(--ln);padding:14px 0}summary{cursor:pointer;font-weight:600}details p{margin:10px 0 0;color:var(--mu)}
+footer{background:#071f29;color:#9bbcc2;padding:28px 0;font-size:.9rem;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="br" href="#home">GeoStat Institute of Skills</a>
+<button id="mb" aria-expanded="false">Menu</button>
+<nav id="nv"><a href="#home">Home</a><a href="#workshop">Workshop</a><a href="#courses">Courses</a><a href="#resources">Resources</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav></div></header>
+
+<main>
+<div class="pg" id="p-home">
+<div class="hero"><div class="w">
+<div><span class="tag">Free live masterclass</span>
+<h1>Learn ArcGIS by making a real map, live.</h1>
+<p>Beginner-friendly GIS and statistics training. Join the next free masterclass and build your first map with us.</p>
+<div class="cd"><div><strong id="d">00</strong><span>days</span></div><div><strong id="h">00</strong><span>hours</span></div><div><strong id="m">00</strong><span>minutes</span></div><div><strong id="s">00</strong><span>seconds</span></div></div>
+<a class="btn" href="#workshop">Book your free seat</a></div>
+<div class="mapbox"><svg id="map" viewBox="0 0 420 300" role="img" aria-label="Sample map with layers">
+<g id="gL"><path class="lu" data-t="Farmland: a polygon layer coded by land use." d="M0,0H210L170,110L60,130L0,100Z" fill="#b9d98c"/><path class="lu" data-t="Forest: symbolised from the same attribute table." d="M210,0H420V120L300,100L170,110Z" fill="#6fae6a"/><path class="lu" data-t="Urban area: a good candidate for density or suitability analysis." d="M0,230L120,210L240,260L200,300H0Z" fill="#d6d3cc"/><path class="lu" data-t="Scrubland." d="M420,120V300H240L120,210L60,130L170,110L300,100Z" fill="#e5d8a0"/></g>
+<path id="bf" d="M-10,200C100,170 160,230 250,180S380,120 430,130" fill="none" stroke="#2f8fb0" stroke-width="64" stroke-linecap="round" opacity=".28" visibility="hidden"/>
+<g id="gR"><path class="lu" data-t="River: a line layer. Buffers show features within a set distance." d="M-10,200C100,170 160,230 250,180S380,120 430,130" fill="none" stroke="#2878b8" stroke-width="7" stroke-linecap="round"/></g>
+<g id="gD"><path class="lu" data-t="Roads: used for routing and accessibility analysis." d="M20,40L150,110L260,90L400,230" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="9 5"/></g>
+<g id="gV"><circle class="vil" data-n="1" data-t="Village A: 120 m from the river." cx="92" cy="186" r="9" fill="#12303a"/><circle class="vil" data-n="1" data-t="Village B: 90 m from the river." cx="252" cy="168" r="9" fill="#12303a"/><circle class="vil" data-n="1" data-t="Village C: 140 m from the river." cx="340" cy="142" r="9" fill="#12303a"/><circle class="vil" data-n="0" data-t="Village D: 1.4 km from the river." cx="88" cy="62" r="9" fill="#12303a"/><circle class="vil" data-n="0" data-t="Village E: 1.9 km from the river." cx="310" cy="48" r="9" fill="#12303a"/><circle class="vil" data-n="0" data-t="Village F: 1.2 km from the river." cx="182" cy="272" r="9" fill="#12303a"/></g></svg>
+<div class="ctl"><label><input type="checkbox" data-g="gL" checked> Land use</label><label><input type="checkbox" data-g="gD" checked> Roads</label><label><input type="checkbox" data-g="gR" checked> River</label><label><input type="checkbox" data-g="gV" checked> Villages</label><button class="mb2" id="bb" aria-pressed="false">Run buffer analysis</button></div>
+<div id="info" aria-live="polite">Toggle layers, tap a feature, or run a river buffer. Distances are sample values.</div></div>
+</div></div>
+<section><div class="w"><h2>Practical GIS, taught step by step</h2><p class="lead">Short live workshops and structured courses that take you from first map to real analysis.</p>
+<div class="grid"><div class="card"><h3>Workshops</h3><p>Free and paid live sessions on ArcGIS, mapping and spatial analysis.</p><a class="btn o" href="#workshop">See workshop</a></div>
+<div class="card"><h3>Courses</h3><p>Structured programmes in ArcGIS, spatial analysis and statistics.</p><a class="btn o" href="#courses">Browse courses</a></div>
+<div class="card"><h3>Resources</h3><p>Free software, datasets and learning links for GIS beginners.</p><a class="btn o" href="#resources">Open library</a></div></div></div></section>
+</div>
+
+<div class="pg" id="p-workshop"><section><div class="w two">
+<div><h2>Free live ArcGIS masterclass</h2><p class="lead">Build a real map and run a spatial analysis with us, live. No experience needed.</p>
+<p><b id="wd"></b><br><span id="wl"></span></p>
+<ol class="steps"><li><b>Start with a question</b><small>We frame a problem a map can answer.</small></li><li><b>Build the map</b><small>Add data, set the coordinate system, style layers.</small></li><li><b>Run one analysis</b><small>Buffer, overlay or suitability, explained step by step.</small></li><li><b>Export and present</b><small>Make a clean layout to share or print.</small></li><li><b>Live questions</b><small>Ask about GIS study, projects and careers.</small></li></ol></div>
+<form id="fw" novalidate><h3>Reserve your free seat</h3>
+<label>Full name<input name="name" autocomplete="name"></label><label>WhatsApp number<input name="phone" inputmode="tel" autocomplete="tel"></label><label>Email<input name="email" type="email" autocomplete="email"></label>
+<label>I am a<select name="role"><option>Student</option><option>Working professional</option><option>Researcher</option><option>Just curious</option></select></label>
+<button class="btn" type="submit">Book my free seat</button><div class="msg" role="status"></div></form></div></section></div>
+
+<div class="pg" id="p-courses"><section><div class="w"><h2>Courses</h2><p class="lead">Choose a level or topic, then send an enquiry.</p><div class="chips" id="cc"></div><div class="grid" id="cg"></div></div></section></div>
+
+<div class="pg" id="p-resources"><section><div class="w"><h2>Resources</h2><p class="lead">Free tools, data and learning links for GIS.</p>
+<input class="sr" id="rs" type="search" placeholder="Search resources" aria-label="Search resources"><div class="chips" id="rc"></div><div class="grid" id="rg"></div></div></section></div>
+
+<div class="pg" id="p-blog"><section><div class="w"><div id="bl"><h2>Blog</h2><p class="lead">Notes on GIS, mapping and data.</p><div id="bp"></div></div><div id="bd" class="art" hidden></div></div></section></div>
+
+<div class="pg" id="p-contact"><section><div class="w two">
+<div><h2>Contact</h2><p class="lead">Questions about a workshop or course? Send a message.</p><p id="ci"></p>
+<details><summary>Do I need ArcGIS installed?</summary><p>No. You can watch and follow along, or practise with a free trial, ArcGIS Online or QGIS.</p></details>
+<details><summary>Is the masterclass really free?</summary><p>Yes, registration for the live masterclass is free.</p></details></div>
+<form id="fc" novalidate><h3>Send a message</h3>
+<label>Full name<input name="name" autocomplete="name"></label><label>Email<input name="email" type="email" autocomplete="email"></label>
+<label>Topic<select name="topic" id="tp"><option>General question</option><option>Workshop</option><option>Course enquiry</option><option>Collaboration</option></select></label>
+<label>Message<textarea name="msg" rows="4"></textarea></label>
+<button class="btn" type="submit">Send message</button><div class="msg" role="status"></div></form></div></section></div>
+</main>
+<footer><div class="w"><span>© 2027 GeoStat Institute of Skills</span><span id="ft"></span></div></footer>
+
+<script>
+/* ===== EDIT THIS SECTION ===== */
+var CONFIG={start:"2027-01-10T18:00:00+05:30",language:"English",whatsapp:"",email:"",formUrl:"",social:[]};
+/* social example: [{n:"Instagram",u:"https://instagram.com/yourpage"}] */
+var COURSES=[
+{t:"ArcGIS Pro Foundations",l:"Beginner",d:"6 weeks",p:"Data, projections, symbology, layouts and your first full map project."},
+{t:"Spatial Analysis with ArcGIS",l:"Intermediate",d:"6 weeks",p:"Buffer, overlay, network and suitability analysis on real datasets."},
+{t:"Statistics for Geospatial Data",l:"Statistics",d:"4 weeks",p:"Descriptive and inferential statistics applied to spatial data."},
+{t:"GIS for Research and Thesis",l:"Intermediate",d:"4 weeks",p:"Map-making, analysis and presentation for papers and dissertations."}];
+var RES=[
+{t:"Learn ArcGIS",c:"Learning",p:"Free guided lessons from Esri.",u:"https://learn.arcgis.com"},
+{t:"QGIS",c:"Software",p:"Free open-source GIS to practise the same ideas.",u:"https://qgis.org"},
+{t:"Natural Earth",c:"Data",p:"Free world map data at several scales.",u:"https://www.naturalearthdata.com"},
+{t:"USGS EarthExplorer",c:"Data",p:"Satellite imagery and elevation data.",u:"https://earthexplorer.usgs.gov"},
+{t:"Bhuvan (ISRO)",c:"Data",p:"Indian satellite imagery and thematic maps.",u:"https://bhuvan.nrsc.gov.in"},
+{t:"OpenStreetMap",c:"Data",p:"Community map data you can download and reuse.",u:"https://www.openstreetmap.org"}];
+var POSTS=[
+{id:"1",t:"What is GIS, in plain words?",c:"Basics",dt:"2027-01-05",b:["A GIS is a system that connects places on a map with information about them.","Instead of a flat picture, every road, river or village is a data record you can sort, measure and analyse.","That is why a GIS can answer questions such as which villages are within 500 metres of a river."]},
+{id:"2",t:"Why your map projection matters",c:"Tips",dt:"2027-01-08",b:["A projection is the method used to flatten the round Earth onto a flat map.","Every projection distorts something: area, shape, distance or direction.","Choose one that suits your study area, and keep all layers in the same coordinate system."]},
+{id:"3",t:"Your first buffer analysis",c:"Tutorial",dt:"2027-01-12",b:["A buffer draws a zone of a set distance around a feature.","Add your river layer, run the Buffer tool, and set the distance.","Then use a spatial selection to count which features fall inside the buffer."]}];
+/* ===== END EDIT SECTION ===== */
+var $=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+/* router */
+var names=["home","workshop","courses","resources","blog","contact"];
+function route(){var h=(location.hash||"#home").slice(1),post=h.indexOf("post-")===0,pg=post?"blog":(names.indexOf(h)>-1?h:"home");
+ names.forEach(function(n){$("p-"+n).classList.toggle("on",n===pg)});
+ document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+pg)});
+ $("nv").classList.remove("open");$("mb").setAttribute("aria-expanded","false");
+ $("bl").hidden=post;$("bd").hidden=!post;if(post)showPost(h.slice(5));window.scrollTo(0,0);}
+window.addEventListener("hashchange",route);
+$("mb").onclick=function(){var o=$("nv").classList.toggle("open");this.setAttribute("aria-expanded",o)};
+/* countdown */
+var T=new Date(CONFIG.start);function pad(n){return String(n).padStart(2,"0")}
+$("wd").textContent=T.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" at "+T.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+$("wl").textContent="Language: "+CONFIG.language+" · Online";
+function tick(){var x=Math.max(0,T-new Date());$("d").textContent=pad(Math.floor(x/864e5));$("h").textContent=pad(Math.floor(x/36e5%24));$("m").textContent=pad(Math.floor(x/6e4%60));$("s").textContent=pad(Math.floor(x/1e3%60))}
+tick();setInterval(tick,1000);
+/* map */
+var info=$("info"),def=info.textContent;
+document.querySelectorAll(".ctl input").forEach(function(c){c.onchange=function(){$(c.dataset.g).style.display=c.checked?"":"none"}});
+$("map").onclick=function(e){var t=e.target.closest("[data-t]");if(t)info.textContent=t.dataset.t};
+$("bb").onclick=function(){var on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on);this.textContent=on?"Clear buffer":"Run buffer analysis";
+ $("bf").setAttribute("visibility",on?"visible":"hidden");
+ document.querySelectorAll(".vil").forEach(function(v){v.setAttribute("fill",on&&v.dataset.n==="1"?"#f2b705":"#12303a")});
+ info.textContent=on?"A 500 m buffer around the river selects 3 of 6 villages (yellow). Sample result.":def};
+/* chips helper */
+function chips(box,list,cb){box.innerHTML="";list.forEach(function(x,i){var b=el("button",null,x);b.type="button";b.setAttribute("aria-pressed",i===0);b.onclick=function(){[].forEach.call(box.children,function(k){k.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");cb(x)};box.appendChild(b)})}
+/* courses */
+function drawC(f){var g=$("cg");g.innerHTML="";COURSES.filter(function(c){return f==="All"||c.l===f}).forEach(function(c){
+ var d=el("div","card");d.appendChild(el("span","meta",c.l+" · "+c.d));d.appendChild(el("h3",null,c.t));d.appendChild(el("p",null,c.p));
+ var b=el("a","btn","Enquire");b.href="#contact";b.onclick=function(){$("tp").value="Course enquiry";document.querySelector("#fc textarea").value="I would like to know more about: "+c.t};d.appendChild(b);g.appendChild(d)})}
+chips($("cc"),["All","Beginner","Intermediate","Statistics"],drawC);drawC("All");
+/* resources */
+var rcat="All";function drawR(){var q=$("rs").value.toLowerCase(),g=$("rg");g.innerHTML="";
+ var r=RES.filter(function(x){return(rcat==="All"||x.c===rcat)&&(x.t+" "+x.p).toLowerCase().indexOf(q)>-1});
+ if(!r.length){g.appendChild(el("p",null,"Nothing matches. Try another word or category."))}
+ r.forEach(function(x){var d=el("div","card");d.appendChild(el("span","meta",x.c));d.appendChild(el("h3",null,x.t));d.appendChild(el("p",null,x.p));var a=el("a","btn o","Open");a.href=x.u;a.target="_blank";a.rel="noopener";d.appendChild(a);g.appendChild(d)})}
+chips($("rc"),["All","Learning","Software","Data"],function(c){rcat=c;drawR()});$("rs").oninput=drawR;drawR();
+/* blog */
+function fd(s){return new Date(s).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"})}
+POSTS.forEach(function(p){var d=el("div","post");d.appendChild(el("span","meta",p.c+" · "+fd(p.dt)));var h=el("h3");var a=el("a",null,p.t);a.href="#post-"+p.id;h.appendChild(a);d.appendChild(h);d.appendChild(el("p",null,p.b[0]));$("bp").appendChild(d)});
+function showPost(id){var p=POSTS.filter(function(x){return x.id===id})[0],b=$("bd");b.innerHTML="";
+ var a=el("a","back","Back to all posts");a.href="#blog";b.appendChild(a);
+ if(!p){b.appendChild(el("p",null,"This post was not found."));return}
+ b.appendChild(el("span","meta",p.c+" · "+fd(p.dt)));b.appendChild(el("h2",null,p.t));p.b.forEach(function(x){b.appendChild(el("p",null,x))});document.title=p.t+" · GeoStat Institute of Skills"}
+/* contact info and footer */
+var ci=[];if(CONFIG.email)ci.push("Email: "+CONFIG.email);if(CONFIG.whatsapp)ci.push("WhatsApp: +"+CONFIG.whatsapp);$("ci").textContent=ci.join("  ·  ");$("ft").textContent=CONFIG.email||"";
+CONFIG.social.forEach(function(s){var a=el("a",null,s.n);a.href=s.u;a.target="_blank";a.rel="noopener";a.style.marginLeft="14px";$("ft").appendChild(a)});
+/* forms */
+function send(form,subject,fields){var m=form.querySelector(".msg"),d=new FormData(form),name=(d.get("name")||"").trim(),em=(d.get("email")||"").trim();
+ function say(t,c){m.textContent=t;m.className="msg "+c}
+ if(!name){say("Enter your full name.","err");return}
+ if(form.phone&&(d.get("phone")||"").replace(/\D/g,"").length<8){say("Enter a valid WhatsApp number with country code.","err");return}
+ if(!/^\S+@\S+\.\S+$/.test(em)){say("Enter a valid email address.","err");return}
+ if(form.msg&&!(d.get("msg")||"").trim()){say("Write a short message.","err");return}
+ var t=subject+"\n"+fields.map(function(k){return k+": "+(d.get(k)||"")}).join("\n"),u="";
+ if(CONFIG.formUrl)u=CONFIG.formUrl;else if(CONFIG.whatsapp)u="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(t);
+ else if(CONFIG.email)u="mailto:"+CONFIG.email+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(t);
+ if(!u){say("Sending is not connected yet. The site owner needs to add a contact in the settings.","err");return}
+ window.open(u,"_blank","noopener");say("Thanks, "+name.split(" ")[0]+". Finish sending the message that just opened.","ok")}
+$("fw").onsubmit=function(e){e.preventDefault();send(this,"ArcGIS masterclass registration",["name","phone","email","role"])};
+$("fc").onsubmit=function(e){e.preventDefault();send(this,"GeoStat website enquiry",["name","email","topic","msg"])};
+route();
+</script>
+</body>
+</html>
